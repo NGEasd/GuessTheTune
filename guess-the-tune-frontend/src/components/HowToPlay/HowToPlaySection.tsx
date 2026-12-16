@@ -1,3 +1,4 @@
+import cardStyles from "../../styles/FracturedCard.module.css";
 import styles from "./HowToPlaySection.module.css";
 
 export function HowToPlaySection() {
@@ -44,7 +45,7 @@ export function HowToPlaySection() {
         <div className={styles.roomGrid}>
           {/* Create matchroom */}
 
-          <article className={styles.card}>
+          <article className={`${styles.card} ${cardStyles.fracturedCard}`}>
             <span className={styles.cardLabel}>Host - Create Matchroom</span>
 
             <div className={styles.codePreview}>
@@ -68,7 +69,7 @@ export function HowToPlaySection() {
 
           {/* Join matchroom */}
 
-          <article className={styles.card}>
+          <article className={`${styles.card} ${cardStyles.fracturedCard}`}>
             <span className={styles.cardLabel}>Player - Join Matchroom</span>
 
             <div className={styles.codePreview}>
@@ -106,7 +107,7 @@ export function HowToPlaySection() {
         <div className={styles.gameplayGrid}>
           {/* Pick a song */}
 
-          <article className={styles.card}>
+          <article className={`${styles.card} ${cardStyles.fracturedCard}`}>
             <span className={styles.stepLabel}>Step 01</span>
 
             <h4 className={styles.gameplayTitle}>Pick your song</h4>
@@ -136,7 +137,7 @@ export function HowToPlaySection() {
 
           {/* Guess songs */}
 
-          <article className={styles.card}>
+          <article className={`${styles.card} ${cardStyles.fracturedCard}`}>
             <span className={styles.stepLabel}>Step 02</span>
 
             <h4 className={styles.gameplayTitle}>Guess the tune</h4>
@@ -170,7 +171,7 @@ export function HowToPlaySection() {
 
           {/* Winning condition */}
 
-          <article className={styles.card}>
+          <article className={`${styles.card} ${cardStyles.fracturedCard}`}>
             <span className={styles.stepLabel}>Step 03</span>
             <h4 className={styles.gameplayTitle}>Win the match</h4>
 

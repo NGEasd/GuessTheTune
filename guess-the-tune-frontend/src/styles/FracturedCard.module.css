@@ -1,0 +1,67 @@
+.fracturedCard {
+  --fracture-size: 18px;
+  --card-outline: var(--color-border);
+
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.fracturedCard::before,
+.fracturedCard::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--fracture-size)) 0,
+    calc(100% - var(--fracture-size) - 5px) 10px,
+    100% 22px,
+    100% calc(100% - 65px),
+    calc(100% - 9px) calc(100% - 55px),
+    100% calc(100% - 45px),
+    100% 100%,
+    var(--fracture-size) 100%,
+    calc(var(--fracture-size) + 5px) calc(100% - 12px),
+    0 calc(100% - 24px)
+  );
+}
+
+.fracturedCard::before {
+  inset: 0;
+  z-index: -2;
+
+  background-color: var(--card-outline);
+
+  transition: background-color 180ms ease;
+}
+
+.fracturedCard::after {
+  inset: 1px;
+  z-index: -1;
+
+  background-color: var(--color-surface);
+}
+
+.fracturedCard:hover,
+.fracturedCard:focus-within {
+  --card-outline: var(--color-accent);
+}
+
+@media (max-width: 680px) {
+  .fracturedCard {
+    --fracture-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fracturedCard::before {
+    transition: none;
+  }
+}
