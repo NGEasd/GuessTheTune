@@ -1,0 +1,222 @@
+.header {
+  width: 100%;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  min-height: var(--header-height);
+
+  margin: 0 auto;
+  padding: 16px 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brandName {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 4px 8px;
+
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  transform: rotate(-5deg);
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+/* Common button styles */
+
+.navButton,
+.outlineButton,
+.primaryButton,
+.profileButton {
+  background: transparent;
+  border: none;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+/* Navigation button */
+
+.navButton {
+  padding: 8px 0;
+  color: var(--color-text-secondary);
+}
+
+.navButton:hover {
+  color: var(--color-accent);
+}
+
+/* Outlined button */
+
+.outlineButton {
+  padding: 10px 18px;
+
+  border: 1px solid var(--color-accent);
+  border-radius: 4px;
+
+  color: var(--color-accent);
+}
+
+.outlineButton:hover {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* Primary button */
+
+.primaryButton {
+  padding: 10px 22px;
+  border-radius: 4px;
+
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.primaryButton:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* Profile button */
+
+.profileButton {
+  padding: 10px 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  color: var(--color-text-primary);
+}
+
+.profileButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Loading state */
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.skeleton,
+.skeletonButton {
+  background-color: var(--color-surface-hover);
+  border-radius: 4px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton {
+  width: 52px;
+  height: 12px;
+}
+
+.skeletonButton {
+  width: 88px;
+  height: 36px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+
+  .navigation {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brandName {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .navigation {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .navButton,
+  .outlineButton,
+  .primaryButton,
+  .profileButton {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .skeletonButton {
+    animation: none;
+  }
+
+  .navButton,
+  .outlineButton,
+  .primaryButton,
+  .profileButton {
+    transition: none;
+  }
+}
