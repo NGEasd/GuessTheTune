@@ -1,0 +1,701 @@
+/* ========================================
+   SECTION
+   ======================================== */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+
+  scroll-margin-top: 24px;
+}
+
+/* ========================================
+   SECTION HEADINGS
+   ======================================== */
+
+.sectionHeading {
+  text-align: center;
+}
+
+.eyebrow {
+  display: block;
+
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sectionHeading h2 {
+  margin: 12px 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -0.04em;
+}
+
+.sectionHeading p,
+.chapterHeading p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ========================================
+   AUTHENTICATION NOTICE
+   ======================================== */
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 22px 24px;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+}
+
+.noticeIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.notice h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.notice p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CHAPTERS
+   ======================================== */
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chapterHeading h3 {
+  margin: 10px 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.03em;
+}
+
+/* ========================================
+   RESPONSIVE GRIDS
+   ======================================== */
+
+.roomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gameplayGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ========================================
+   FRACTURED CARDS
+   ======================================== */
+
+.card {
+  --fracture-size: 18px;
+  --card-outline: var(--color-border);
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  min-width: 0;
+  padding: 28px;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Fractured shape */
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--fracture-size)) 0,
+    calc(100% - var(--fracture-size) - 5px) 10px,
+    100% 22px,
+    100% calc(100% - 65px),
+    calc(100% - 9px) calc(100% - 55px),
+    100% calc(100% - 45px),
+    100% 100%,
+    var(--fracture-size) 100%,
+    calc(var(--fracture-size) + 5px) calc(100% - 12px),
+    0 calc(100% - 24px)
+  );
+}
+
+/* Outer border layer */
+
+.card::before {
+  inset: 0;
+  z-index: -2;
+
+  background-color: var(--card-outline);
+
+  transition: background-color 180ms ease;
+}
+
+/* Inner background layer */
+
+.card::after {
+  inset: 1px;
+  z-index: -1;
+
+  background-color: var(--color-surface);
+}
+
+.card:hover {
+  --card-outline: var(--color-accent);
+}
+
+/* Common card typography */
+
+.cardLabel {
+  display: block;
+
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.card h4 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.card p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   ROOM CODE PREVIEWS
+   ======================================== */
+
+.codePreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 24px 12px;
+
+  background-color: var(--color-background);
+  border: 1px dashed var(--color-border);
+}
+
+.previewLabel {
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.roomCode,
+.emptyCode {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+}
+
+.roomCode {
+  color: var(--color-accent);
+  letter-spacing: 0.18em;
+}
+
+.emptyCode {
+  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+}
+
+/* ========================================
+   ORDERED INSTRUCTIONS
+   ======================================== */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin: 8px 0;
+  padding-left: 22px;
+
+  color: var(--color-text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.steps li {
+  padding-left: 6px;
+}
+
+.steps li::marker {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ========================================
+   MATCH SETTINGS
+   ======================================== */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  padding-top: 20px;
+  margin-top: auto;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.settings h5 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.settingsLabel {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span {
+  padding: 7px 12px;
+
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.tip {
+  width: 100%;
+  padding: 16px;
+  margin-top: auto;
+
+  background-color: var(--color-background);
+  border-left: 2px solid var(--color-accent);
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   GAMEPLAY CARDS
+   ======================================== */
+
+.gameplayGrid .card {
+  gap: 16px;
+}
+
+/* Small step indicator */
+
+.stepLabel,
+.stepNumber {
+  display: block;
+
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Gameplay titles */
+
+.gameplayGrid h4,
+.gameplayGrid .gameplayTitle {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+
+  color: var(--color-accent);
+}
+
+/* Main gameplay descriptions */
+
+.gameplayGrid .gameplayDescription {
+  min-height: 3.2em;
+
+  color: var(--color-text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Additional gameplay descriptions */
+
+.gameplayGrid .card p:not(.reward) {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   GAMEPLAY VISUAL PANELS
+   ======================================== */
+
+.gameplayVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 120px;
+  flex-shrink: 0;
+  padding: 12px;
+
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+}
+
+.gameplayVisual .musicPreview,
+.gameplayVisual .letters,
+.gameplayVisual .podium {
+  background: transparent;
+  border: none;
+  min-height: 90px;
+}
+
+/* ========================================
+   REWARD INFORMATION
+   ======================================== */
+
+.gameplayGrid .card .reward {
+  width: 100%;
+  min-height: 84px;
+
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-border);
+
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ========================================
+   AUDIO WAVEFORM
+   ======================================== */
+
+.musicPreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: 100%;
+  min-height: 100px;
+
+  background-color: var(--color-background);
+}
+
+.musicPreview span {
+  width: 5px;
+  height: 20px;
+
+  background-color: var(--color-accent);
+}
+
+.musicPreview span:nth-child(2n) {
+  height: 38px;
+  opacity: 0.7;
+}
+
+.musicPreview span:nth-child(3n) {
+  height: 54px;
+}
+
+.musicPreview span:nth-child(5) {
+  height: 68px;
+}
+
+/* ========================================
+   HANGMAN PREVIEW
+   ======================================== */
+
+.letters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: 100%;
+  min-height: 100px;
+}
+
+.letters span {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  min-width: 0;
+  height: 44px;
+
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ========================================
+   PODIUM PREVIEW
+   ======================================== */
+
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+
+  width: 100%;
+  min-height: 100px;
+}
+
+.podium > div {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 30%;
+  max-width: 60px;
+  padding-top: 10px;
+
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.firstPlace {
+  height: 90px;
+
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+.secondPlace {
+  height: 64px;
+
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+}
+
+.thirdPlace {
+  height: 44px;
+
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   CALL TO ACTION
+   ======================================== */
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  padding: 48px 24px;
+
+  background-color: var(--color-surface);
+  border: 1px solid #596747;
+
+  text-align: center;
+}
+
+.cta h3 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 5vw, 42px);
+  letter-spacing: -0.04em;
+}
+
+.cta p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.primaryButton {
+  margin-top: 8px;
+  padding: 14px 32px;
+
+  background-color: var(--color-accent);
+  color: var(--color-background);
+
+  border: none;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  transition: background-color 150ms ease;
+}
+
+.primaryButton:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 900px) {
+  .gameplayGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gameplayGrid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .gameplayGrid > :last-child .reward {
+    min-height: 0;
+  }
+
+  .gameplayGrid > :last-child .gameplayDescription {
+    min-height: 0;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 680px) {
+  .roomGrid,
+  .gameplayGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gameplayGrid > :last-child {
+    grid-column: auto;
+  }
+
+  .section {
+    gap: 36px;
+  }
+
+  .card {
+    --fracture-size: 12px;
+
+    padding: 24px;
+  }
+
+  .notice {
+    padding: 18px;
+  }
+
+  .gameplayGrid h4,
+  .gameplayGrid .gameplayTitle {
+    font-size: 24px;
+  }
+
+  .gameplayGrid .gameplayDescription {
+    min-height: 0;
+  }
+
+  .gameplayGrid .card .reward {
+    min-height: 0;
+  }
+
+  .gameplayVisual {
+    height: 110px;
+    padding: 8px;
+  }
+
+  .cta {
+    padding: 36px 20px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .primaryButton {
+    transition: none;
+  }
+}

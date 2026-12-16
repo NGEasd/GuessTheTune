@@ -1,11 +1,14 @@
 import "./App.css";
-import { Header } from "./components/Header";
+import { Header } from "./components/Header/Header";
+import { HomePage } from "./pages/HomePage";
 
 function App() {
   return (
     <>
       <Header authStatus="guest" />
-      <main>{/* HomePage will come here */}</main>
+      <main>
+        <HomePage />
+      </main>
     </>
   );
 }
