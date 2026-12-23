@@ -1,0 +1,300 @@
+/* Form layout */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 28px;
+}
+
+/* Subgrid layout */
+
+@supports (grid-template-rows: subgrid) {
+    .form {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 3;
+    }
+}
+
+/* Heading */
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.heading h2 {
+    margin: 0;
+
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.heading p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Match settings */
+
+.settingsGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 12px;
+
+    min-width: 0;
+}
+
+/* Form fields */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.field label,
+.fieldLabel {
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Room code input */
+
+.field input:not([type="hidden"]) {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    flex: 1;
+
+    padding: 10px 14px;
+
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+
+    font-family: var(--font-primary);
+    font-size: 16px;
+
+    transition: border-color 150ms ease;
+}
+
+.field input:hover {
+    border-color: var(--color-text-secondary);
+}
+
+.field input:focus {
+    border-color: var(--color-accent);
+    outline: 1px solid var(--color-accent);
+    outline-offset: 0;
+}
+
+.field .codeInput {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.codeInput::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.65;
+}
+
+/* Round and guessing mode selectors */
+
+.selector {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: stretch;
+
+    min-width: 0;
+    min-height: 52px;
+    flex: 1;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+}
+
+.selectorValue {
+    display: grid;
+    place-items: center;
+
+    min-width: 0;
+    padding: 6px;
+
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.selectorButton {
+    display: grid;
+    place-items: center;
+
+    min-width: 0;
+    min-height: 50px;
+    padding: 0;
+
+    background-color: transparent;
+    border: none;
+
+    color: var(--color-accent);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.selectorButton:first-child {
+    border-right: 1px solid var(--color-border);
+}
+
+.selectorButton:last-child {
+    border-left: 1px solid var(--color-border);
+}
+
+.selectorButton:hover:not(:disabled) {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.selectorButton:disabled {
+    color: var(--color-border);
+    cursor: not-allowed;
+}
+
+.selectorButton:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Shared action buttons */
+
+.primaryButton,
+.outlineButton {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    margin-top: auto;
+
+    border: 1px solid var(--color-accent);
+    border-radius: 0;
+
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+.primaryButton {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+.primaryButton:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.outlineButton {
+    background-color: transparent;
+    color: var(--color-accent);
+}
+
+.outlineButton:hover {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+/* Equal-height action buttons with subgrid */
+
+@supports (grid-template-rows: subgrid) {
+    .primaryButton,
+    .outlineButton {
+        align-self: stretch;
+        margin-top: 0;
+    }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1000px) {
+    .form {
+        display: flex;
+        flex-direction: column;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .form {
+        padding: 24px;
+        gap: 20px;
+    }
+
+    .settingsGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .selector {
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+    }
+
+    .selectorValue {
+        font-size: 16px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .field input,
+    .selectorButton,
+    .primaryButton,
+    .outlineButton {
+        transition: none;
+    }
+}

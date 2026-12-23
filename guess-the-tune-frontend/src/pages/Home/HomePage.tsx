@@ -1,4 +1,4 @@
-import { HowToPlaySection } from "../components/HowToPlay/HowToPlaySection";
+import { HowToPlaySection } from "../../components/HowToPlay/HowToPlaySection";
 import styles from "./HomePage.module.css";
 
 export function HomePage() {
