@@ -2,7 +2,7 @@ import { CreateRoomForm } from "./CreateRoomForm";
 import { JoinRoomForm } from "./JoinRoomForm";
 
 import styles from "./RoomSelectionView.module.css";
-import cardStyles from "../../../styles/FracturedCard.module.css";
+import cardStyles from "../../../../styles/FracturedCard.module.css";
 
 export function RoomSelectionView() {
     return (

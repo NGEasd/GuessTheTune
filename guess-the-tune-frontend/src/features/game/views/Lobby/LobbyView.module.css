@@ -1,0 +1,367 @@
+.lobby {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px;
+}
+
+/* Lobby header */
+
+.lobbyHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.heading {
+    min-width: 0;
+}
+
+.heading h1 {
+    margin: 0 0 8px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.heading p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+
+    border: none;
+    background-color: var(--color-border);
+}
+
+/* Room code */
+
+.roomCode {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+
+    min-width: 180px;
+    padding: 16px 20px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.roomCodeLabel {
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.roomCodeContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.code {
+    color: var(--color-accent);
+
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.copyButton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    background-color: transparent;
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+    cursor: pointer;
+
+    transition:
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+.copyButton:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.copyError {
+    color: #e57979;
+    font-size: 12px;
+}
+
+/* Fractured panels */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    padding: 28px;
+}
+
+.panelTitle {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+/* Match settings */
+
+.settingsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    margin: 0;
+}
+
+.setting {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 90px;
+    padding: 18px 20px;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+}
+
+.settingLabel {
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.settingValue {
+    margin: 0;
+
+    color: var(--color-accent);
+
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* Lobby actions */
+
+.hostActions {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 2fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.startAction {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.playerActions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.primaryButton,
+.secondaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 20px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    border-radius: 0;
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.primaryButton {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+
+    border: 1px solid var(--color-accent);
+}
+
+.primaryButton:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.primaryButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.secondaryButton {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+}
+
+.secondaryButton:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.actionHint {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Waiting state */
+
+.waitingNotice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 20px 16px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.waitingNotice svg {
+    flex-shrink: 0;
+    color: var(--color-accent);
+}
+
+/* Accessibility */
+
+.copyButton:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.visuallyHidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    .lobby {
+        gap: 20px;
+        padding: 36px 16px;
+    }
+
+    .lobbyHeader {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .roomCode {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .panel {
+        padding: 22px 18px;
+    }
+
+    .settingsGrid {
+        gap: 10px;
+    }
+
+    .setting {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hostActions {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .startAction {
+        grid-row: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .copyButton,
+    .primaryButton,
+    .secondaryButton {
+        transition: none;
+    }
+}

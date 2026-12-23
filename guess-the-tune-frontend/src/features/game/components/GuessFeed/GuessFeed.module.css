@@ -1,0 +1,95 @@
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin: 0;
+    padding: 0 4px 0 0;
+
+    list-style: none;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 10px 12px;
+
+    background-color: var(--color-background);
+    border-left: 2px solid var(--color-border);
+
+    overflow-wrap: anywhere;
+}
+
+.username {
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.message {
+    color: var(--color-text-primary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Normal guess */
+
+.guess {
+    border-left-color: var(--color-border);
+}
+
+/* Close guess */
+
+.close {
+    background-color: rgba(234, 179, 8, 0.05);
+    border-left-color: #eab308;
+}
+
+.close .feedback {
+    color: #eab308;
+}
+
+/* Correct guess */
+
+.correct {
+    background-color: rgba(198, 244, 123, 0.05);
+    border-left-color: var(--color-accent);
+}
+
+.correct .feedback {
+    color: var(--color-accent);
+}
+
+/* Feedback message */
+
+.feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feedback svg {
+    flex-shrink: 0;
+}
+
+/* Empty state */
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 100px;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}

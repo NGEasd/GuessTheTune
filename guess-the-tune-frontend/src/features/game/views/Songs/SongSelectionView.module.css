@@ -1,0 +1,317 @@
+.form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+}
+
+/* Search field */
+
+.searchField {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.searchField label {
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.searchInputWrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 16px;
+
+    color: var(--color-text-secondary);
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 16px 10px 48px;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+
+    border: 1px solid var(--color-border);
+    border-radius: 0;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: border-color 150ms ease;
+}
+
+.searchInput::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.searchInputWrapper:focus-within .searchIcon {
+    color: var(--color-accent);
+}
+
+/* Search status */
+
+.resultStatus {
+    flex-shrink: 0;
+
+    min-height: 18px;
+
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+/* Search results */
+
+.results {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 2px 6px 2px 2px;
+
+    border: none;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--color-border)
+        transparent;
+}
+
+.result {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 14px;
+
+    min-height: 54px;
+    padding: 8px 14px;
+
+    box-sizing: border-box;
+
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.result:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-text-secondary);
+}
+
+.result:focus-within {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+/* Selected song */
+
+.result.selected {
+    background-color: rgba(198, 244, 123, 0.06);
+    border-color: var(--color-accent);
+}
+
+.selected .songTitle,
+.selected .musicIcon,
+.selected .selectionIcon {
+    color: var(--color-accent);
+}
+
+/* Song information */
+
+.musicIcon {
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+}
+
+.songInfo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.songTitle {
+    color: var(--color-text-primary);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.artist {
+    color: var(--color-text-secondary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.selectionIcon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+}
+
+/* Empty state */
+
+.emptyState {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 100px;
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+/* Actions */
+
+.actions {
+    flex-shrink: 0;
+
+    margin-top: auto;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.primaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 20px;
+
+    background-color: var(--color-accent);
+    color: var(--color-background);
+
+    border: 1px solid var(--color-accent);
+    border-radius: 0;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.primaryButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.primaryButton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Accessibility */
+
+.visuallyHidden,
+.radioInput {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .results {
+        flex: 0 1 auto;
+        max-height: 280px;
+    }
+}
+
+@media (max-width: 680px) {
+    .result {
+        padding: 8px 12px;
+        gap: 12px;
+    }
+
+    .songTitle {
+        font-size: 14px;
+    }
+
+    .artist {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .searchInput,
+    .result,
+    .primaryButton {
+        transition: none;
+    }
+}

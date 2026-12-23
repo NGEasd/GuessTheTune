@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styles from "./RoomForm.module.css";
-import type { GuessMode } from "../GameTypes";
+import type { GuessMode } from "../../GameTypes";
 
 interface GuessModeOption {
     value: GuessMode;
